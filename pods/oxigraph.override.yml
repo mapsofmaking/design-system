@@ -1,0 +1,32 @@
+# Oxigraph for the mom-pods instance's MCP connector (graph_query,
+# graph_ingest): the graph of the collectives on pod.mapsofmaking.org
+# (mom-team first). The overlay ships none, and its checkout is never
+# edited, so this file lives here and the instance's .env loads it:
+#   COMPOSE_FILE=compose.yml:/srv/mom-design-system/pods/compose.override.yml:/srv/mom-design-system/pods/oxigraph.override.yml
+#   OXIGRAPH_URL=http://oxigraph:7878
+#
+# NOT the map's Oxigraph (maps-oxigraph, network maps_of_making_internal,
+# which also answers to the alias "oxigraph"): the map's data is public and
+# read-only, a collective's is its members'. Never join the connector to
+# that network, or "oxigraph" may resolve to the map's store.
+#
+# Same image as the map's (already on the host). No published port and never
+# a vhost: Oxigraph has no access control of its own, and /update writes.
+# The connector reaches it over the instance's default network. Memory is
+# followed in /var/log/vps-ram (vps-infra, vps-ram-log): raise the limit
+# from what it shows, not from a guess.
+services:
+  oxigraph:
+    image: ghcr.io/oxigraph/oxigraph:0.5.7
+    container_name: ${INSTANCE_NAME}-oxigraph
+    restart: unless-stopped
+    command: serve --location /data --bind 0.0.0.0:7878
+    volumes:
+      - oxigraph-data:/data
+    # A collective's graph is small; the host is tight on RAM (~1.2 GiB
+    # available, the map's Oxigraph largely in swap).
+    mem_limit: 128m
+    networks: [default]
+
+volumes:
+  oxigraph-data: {}
