@@ -13,6 +13,7 @@ Decided 2026-10-24 (solid-kit ADR 011).
 | `pods/` | what the pod server mounts: welcome page, `instance.json`, `compose.override.yml` | `/srv/mom-pods` |
 | `backoffice/` | what the backoffice mounts: `instance.json`, `compose.override.yml` | `/srv/mom-backoffice` |
 | `home/` | what the home app mounts: `compose.override.yml` (the skin and its fonts) | `/srv/mom-home` |
+| `pad/` | what the collective pad ([solid-pad](https://github.com/nicolasdb/solid-pad)) mounts: `compose.override.yml` (the skin and its fonts) | `/srv/pad-<collective>` |
 
 ## The rules
 
