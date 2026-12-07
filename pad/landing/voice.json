@@ -1,0 +1,41 @@
+{
+  "_note": "Draft, for the pad's landing only. Mirrors solid-ui examples/openfab-pad/voice.json in English.",
+  "rules": [
+    "Address the visitor as \"you\".",
+    "No superlatives and no promises (\"revolutionary\", \"the best\", \"easy\").",
+    "Say \"the collective's pod\", never \"cloud\" or \"server\"."
+  ],
+  "avoid": [
+    "revolution",
+    "the best",
+    "cloud",
+    "Powered by"
+  ],
+  "mustMention": [
+    {
+      "label": "sign-in with a Solid WebID",
+      "any": [
+        "WebID"
+      ]
+    },
+    {
+      "label": "the copy goes to the collective's pod",
+      "any": [
+        "collective's pod"
+      ]
+    },
+    {
+      "label": "Markdown typed by hand is kept",
+      "any": [
+        "Markdown"
+      ]
+    },
+    {
+      "label": "no passwords in pads",
+      "any": [
+        "password",
+        "passwords"
+      ]
+    }
+  ]
+}

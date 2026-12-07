@@ -1,14 +1,22 @@
-# Maps of Making's look on solid-pad (nicolasdb/solid-pad, solid-kit ADR 011). The image ships a
-# default skin; only this vertical's skin.css and fonts are mounted. Loaded by
-# /srv/pad-<collective>/.env:
-#   COMPOSE_FILE=docker-compose.yml:/srv/mom-design-system/pad/compose.override.yml
+# Maps of Making's look on pad.mapsofmaking.org (nicolasdb/solid-pad, design-system
+# ADR 011: a skin is a mount, not a rebuild), and the pad's landing page.
+# Loaded by /srv/pad-mom/.env:
+#   COMPOSE_FILE=compose.yml:/srv/mom-design-system/pad/compose.override.yml
 #   DESIGN_SYSTEM=/srv/mom-design-system
-# Paths go through ${DESIGN_SYSTEM}: Compose resolves relative paths from the checkout's folder,
-# not from this file's. A change is a commit here, then `git pull` in /srv/mom-design-system and
-# `docker compose up -d --force-recreate` in /srv/pad-<collective>/.
+# Paths go through ${DESIGN_SYSTEM}: Compose resolves relative paths from the
+# instance's folder, not from this file's. A change is a commit here, then
+# `git pull` in /srv/mom-design-system and, in /srv/pad-mom/ (root),
+# `docker compose up -d --force-recreate` (a bind mount of a single file keeps
+# the old inode after a pull: recreate, don't just restart).
+#
+# The landing: Etherpad serves /static/** to everyone, signed in or not, so the
+# landing lives in the pad container and this gateway needs no static folder.
+# The gateway (mapsofmaking/vps-infra gateway/sites/mom-pad.caddy) rewrites
+# /signin to /static/skins/solid-pad/landing/index.html.
 services:
   pad:
     volumes:
       - ${DESIGN_SYSTEM:?set DESIGN_SYSTEM in .env}/skins/kit/skin.css:/opt/etherpad-lite/src/static/skins/solid-pad/styles/skin.css:ro
-      # The skin's url("../fonts/skin/<file>") resolves to .../solid-pad/fonts/skin/ from styles/skin.css.
+      # The skin's url("../fonts/skin/<file>") resolves from styles/ to this folder.
       - ${DESIGN_SYSTEM:?set DESIGN_SYSTEM in .env}/tokens/fonts:/opt/etherpad-lite/src/static/skins/solid-pad/fonts/skin:ro
+      - ${DESIGN_SYSTEM:?set DESIGN_SYSTEM in .env}/pad/landing/site:/opt/etherpad-lite/src/static/skins/solid-pad/landing:ro
