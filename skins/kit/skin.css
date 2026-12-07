@@ -27,6 +27,11 @@
  * (the overlay's skin contract). Depth, MoM's dark surface, is in tokens/ but
  * has not shipped in any chrome yet; mapping it here is a later choice.
  * High contrast is filled from the same paper and ink at 7:1.
+ *
+ * The wall (optional slots, end of this file) is the one place a Depth value
+ * appears: its label. No Daylight token reads on ink (muted is 2.9:1, faint
+ * is never text), so the label borrows Depth's ink-soft. That is one value
+ * on one band, not Depth mapped as a theme.
  */
 
 /* ---- Fonts: self-hosted, Latin subset (tokens/fonts/, OFL) ---- */
@@ -54,6 +59,9 @@
 
 /* ---- Daylight (default): MoM's paper ---- */
 :root {
+  --wall: #1a1a1a;             /* ink: optional slot, see the end of this file */
+  --wall-ink: #f7f2e7;         /* paper on ink, 15.6:1 */
+  --wall-label: #c8c4b4;       /* ink-soft (depth) on ink, 10.0:1 */
   --surface: #f7f2e7;          /* paper */
   --surface-elevated: #faf6ea; /* drawer-bg */
   --surface-recessed: #efe9d9; /* paper-2 */
@@ -82,6 +90,9 @@
 
 /* ---- Dark: the same paper (riso paper only, see the header) ---- */
 :root[data-theme="dark"] {
+  --wall: #1a1a1a;             /* ink: optional slot, see the end of this file */
+  --wall-ink: #f7f2e7;         /* paper on ink, 15.6:1 */
+  --wall-label: #c8c4b4;       /* ink-soft (depth) on ink, 10.0:1 */
   --surface: #f7f2e7;
   --surface-elevated: #faf6ea;
   --surface-recessed: #efe9d9;
@@ -107,6 +118,9 @@
 
 /* ---- High contrast: text 7:1 or more, every line 3:1 or more ---- */
 :root[data-theme="contrast"] {
+  --wall: #1a1a1a;             /* ink: optional slot, see the end of this file */
+  --wall-ink: #f7f2e7;         /* paper on ink, 15.6:1 */
+  --wall-label: #c8c4b4;       /* ink-soft (depth) on ink, 10.0:1: 7:1 holds */
   --surface: #f7f2e7;          /* paper */
   --surface-elevated: #ffffff; /* surface-white */
   --surface-recessed: #efe9d9; /* paper-2 */
@@ -131,3 +145,16 @@
   --code-bg: #efe9d9;
   color-scheme: light;
 }
+
+/* ---- Optional slots: the wall (proposed 2026-12-07) ----
+ * Read by solid-ui (the pad landing's .ui-wall), not by solid-kit's core.css:
+ * the overlay, the backoffice and mom-home ignore them. Set in each theme
+ * block above. The wall is an ink band, paper lettering: the map's primary
+ * button (ink fill, paper text) printed as one block.
+ * Left unset on purpose, so solid-ui's fallbacks hold:
+ * - --motif: the only dot texture in tokens/ is the workbench's halftone on
+ *   paper-2, and it means "undiscovered" (the fog of war). Behind text it
+ *   would say something false and cost contrast;
+ * - --wall-width: no token gives one (solid-ui's 15rem stays);
+ * - --font-etymology: no token gives one (mono stays; Special Elite is
+ *   Bernard's voice, not a label face). */
