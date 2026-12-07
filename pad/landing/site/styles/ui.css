@@ -1,0 +1,208 @@
+/*
+ * The components' look. Reads ONLY the kit's slots (core.css declares them, the instance's
+ * skin.css fills them): no colour, font or radius is written here. A collective changes its look
+ * by mounting another skin.css, never by editing this file (design-system ADR 011).
+ *
+ * Optional slots (the Trame's "cachet"): --wall, --wall-ink, --wall-label, --wall-width, --motif,
+ * --motif-size, --font-etymology. A skin without them (stock Solid CSS, solid-kit's theme) gets
+ * plain surfaces: every one is read with a fallback.
+ */
+.ui-shell { min-height: 100dvh; display: grid; grid-template-columns: minmax(0, 1fr); }
+.ui-wall {
+  background: var(--wall, var(--surface-recessed));
+  color: var(--wall-ink, var(--text-primary));
+  padding: var(--space-6);
+}
+.ui-wall-name { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; line-height: 1.1; }
+.ui-wall-tagline {
+  margin-top: var(--space-2);
+  font-size: 0.7rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--wall-label, var(--text-tertiary));
+}
+@media (min-width: 60rem) {
+  .ui-shell.has-wall { grid-template-columns: var(--wall-width, 15rem) minmax(0, 1fr); }
+  .ui-wall { position: sticky; top: 0; height: 100dvh; padding: var(--space-10, 2.5rem) var(--space-6); }
+}
+.ui-room {
+  background-color: var(--surface);
+  background-image: var(--motif, none);
+  background-size: var(--motif-size, auto);
+}
+
+.ui-page {
+  max-width: 64rem;
+  margin: 0 auto;
+  padding: var(--space-12) var(--space-6) var(--space-16);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-12);
+}
+.ui-page > * { grid-column: 1 / -1; max-width: 46rem; }
+/* The block right after the Hero (the SignIn, or a Definition) stands beside it when there is
+   room, under it when there is not: a returning member signs in without scrolling. */
+@media (min-width: 72rem) {
+  .ui-page { grid-template-columns: minmax(0, 1fr) 20rem; column-gap: var(--space-12); }
+  .ui-page > .ui-hero:has(+ .ui-signin, + .ui-definition) { grid-column: 1; }
+  .ui-page > .ui-hero + .ui-signin,
+  .ui-page > .ui-hero + .ui-definition { grid-column: 2; align-self: start; }
+}
+
+.ui-eyebrow {
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 400;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: var(--space-3);
+}
+.ui-title {
+  font-family: var(--font-display, var(--font-heading));
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  line-height: 1.08;
+  color: var(--text-primary);
+}
+.ui-lead {
+  margin-top: var(--space-5);
+  font-style: italic;
+  font-size: 1.3rem;
+  line-height: 1.5;
+  color: var(--text-secondary);
+}
+
+.ui-h2 {
+  font-family: var(--font-display, var(--font-heading));
+  font-size: 1.5rem;
+  line-height: 1.2;
+  margin-bottom: var(--space-4);
+}
+.ui-h3 {
+  font-family: var(--font-heading);
+  font-size: 1.05rem;
+  margin-bottom: var(--space-2);
+}
+.ui-section p + p { margin-top: var(--space-3); }
+
+.ui-cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr));
+  gap: var(--space-4);
+}
+.ui-card {
+  background: var(--surface-elevated);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: var(--space-5);
+}
+.ui-card p { color: var(--text-secondary); }
+
+/* Fog of war: what is inside, seen through the door. */
+.ui-glimpse {
+  background: var(--surface-recessed);
+  border-left: 4px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-6);
+}
+.ui-glimpse-lines { list-style: none; display: grid; gap: var(--space-2); }
+.ui-glimpse-lines li {
+  padding: var(--space-2) var(--space-3);
+  background: var(--surface-elevated);
+  border: var(--border-width) dashed var(--border);
+  border-radius: var(--radius-sm);
+  color: var(--text-secondary);
+}
+.ui-note { margin-top: var(--space-4); font-size: 0.9rem; color: var(--text-tertiary); }
+
+.ui-signin {
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-lg);
+  padding: var(--space-6);
+  background: var(--surface-elevated);
+}
+.ui-signin-body { color: var(--text-secondary); margin-bottom: var(--space-5); }
+.ui-signin-form { display: grid; gap: var(--space-2); justify-items: start; }
+.ui-label { font-size: 0.85rem; font-weight: 700; color: var(--text-primary); }
+/* The provider list under the sign-in field (opened by the build's script; hidden without it). */
+.ui-combo { position: relative; width: 100%; }
+.ui-suggest {
+  position: absolute;
+  z-index: 2;
+  top: 100%;
+  left: 0;
+  right: 0;
+  margin: 0;
+  padding: var(--space-1) 0;
+  list-style: none;
+  background: var(--surface-elevated);
+  border: var(--border-width) solid var(--border-control);
+  border-top: 0;
+}
+.ui-suggest[hidden] { display: none; }
+.ui-suggest li { padding: var(--space-2) var(--space-3); cursor: pointer; }
+.ui-suggest li[hidden] { display: none; }
+.ui-suggest li[aria-selected="true"] { background: var(--surface-recessed); box-shadow: inset 3px 0 0 var(--accent); }
+.ui-suggest li:hover { background: var(--surface-recessed); }
+.ui-input {
+  width: 100%;
+  font: inherit;
+  padding: var(--space-3);
+  background: var(--surface);
+  color: var(--text-primary);
+  border: var(--border-width) solid var(--border-control);
+  border-radius: var(--radius-sm);
+}
+.ui-input:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+.ui-hint { font-size: 0.8rem; line-height: 1.45; color: var(--text-tertiary); margin-bottom: var(--space-3); }
+.ui-button { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.ui-button {
+  display: inline-block;
+  padding: var(--space-3) var(--space-6);
+  background: var(--accent);
+  color: var(--accent-contrast);
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  text-decoration: none;
+}
+.ui-button:hover { filter: brightness(0.92); }
+
+.ui-footer {
+  border-top: var(--border-width) solid var(--border);
+  padding-top: var(--space-4);
+  font-size: 0.875rem;
+  color: var(--text-tertiary);
+}
+
+/* The name explained: a dictionary entry in the collective's colour. */
+.ui-definition {
+  background: var(--surface-elevated);
+  border: 3px solid var(--accent);
+  border-radius: var(--radius-md);
+  padding: var(--space-5) var(--space-5) var(--space-6);
+}
+.ui-definition-word { font-family: var(--font-heading); font-weight: 700; font-size: 1.1rem; }
+.ui-definition-says {
+  font-family: var(--font-etymology, var(--font-mono));
+  font-size: 0.85rem;
+  color: var(--accent);
+  padding: var(--space-1) 0 var(--space-2);
+  border-bottom: 3px solid var(--accent);
+  margin-bottom: var(--space-4);
+}
+.ui-definition-text { font-size: 0.95rem; line-height: 1.6; color: var(--text-secondary); }
+
+/* Facts in a row, separated by rules. */
+.ui-stats {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+  border-top: var(--border-width) solid var(--border);
+  border-bottom: var(--border-width) solid var(--border);
+  padding: var(--space-5) 0;
+  row-gap: var(--space-4);
+}
+.ui-stat { display: flex; flex-direction: column-reverse; gap: var(--space-1); padding: 0 var(--space-5); border-left: var(--border-width) solid var(--border); }
+.ui-stat:first-child { border-left: 0; padding-left: 0; }
+@media (max-width: 40rem) { .ui-stat { border-left: 0; padding-left: 0; } }
+.ui-stat-value { font-family: var(--font-heading); font-weight: 700; font-size: 1.4rem; line-height: 1.1; color: var(--accent); margin: 0; }
+.ui-stat-label { font-size: 0.68rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-secondary); }

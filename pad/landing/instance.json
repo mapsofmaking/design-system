@@ -1,0 +1,16 @@
+{
+  "lang": "en",
+  "title": "Maps of Making pad",
+  "signInUrl": "https://pad.mapsofmaking.org/ep_solid_oidc/login",
+  "brand": {
+    "name": "Maps of Making",
+    "tagline": "mom-team"
+  },
+  "providers": {
+    "default": "https://pod.mapsofmaking.org/",
+    "suggested": [
+      "https://pod.nicolasdb.eu/",
+      "https://pod.syntonie.be/"
+    ]
+  }
+}
