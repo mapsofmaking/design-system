@@ -26,7 +26,7 @@ then make the three stylesheet links of `site/index.html` absolute, as they are 
 `styles/core.css` and `styles/ui.css` under `/static/skins/solid-pad/landing/`,
 `styles/skin.css` as `/static/skins/solid-pad/styles/skin.css`.
 
-Built 2026-12-07 with solid-ui `597cecb`. Language: English (`instance.json` `lang`;
+Built 2026-12-10 with solid-ui `33d1fc2` (branch `claude/pad-accounts`: the `#pad-accounts` mount and `/ep_solid_oidc/accounts.js`). Language: English (`instance.json` `lang`;
 the lint holds every sentence to it).
 
 ## What the skin does not give the landing
